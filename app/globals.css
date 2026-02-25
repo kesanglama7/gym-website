@@ -1,26 +1,95 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@custom-variant dark (&:is(.dark *));
 
 @theme inline {
+  /* Font Mappings */
+  --font-heading: var(--font-oswald);
+  --font-body: var(--font-inter);
+
+  /* Fix the ring mapping for Tailwind v4 */
+  --color-ring: var(--ring);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-border: var(--border);
+  --color-accent: var(--accent);
+  
+  --radius-lg: var(--radius);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+:root {
+  --radius: 0.5rem;
+  --background: oklch(0.12 0 0);
+  --foreground: oklch(0.98 0 0);
+  --card: oklch(0.16 0 0);
+  --card-foreground: oklch(0.98 0 0);
+  --primary: oklch(0.85 0.2 105); 
+  --primary-foreground: oklch(0 0 0);
+  --accent: oklch(0.85 0.2 105);
+  --border: oklch(1 0 0 / 10%);
+  
+  --ring: oklch(0.85 0.2 105); 
+}
+
+@layer base {
+  * {
+    @apply border-border;
   }
-}
+  *:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+  
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading uppercase tracking-tighter font-bold;
+  }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  .text-gradient-lime {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, oklch(0.85 0.2 105), oklch(0.95 0.1 110));
+  }
+
+  .section-padding {
+    @apply px-6 py-20 md:px-12 lg:px-20 lg:py-28;
+  }
+
+
+  .glass-card {
+    /* @apply bg-card/40 backdrop-blur-md border border-border/50 rounded-lg overflow-hidden; */
+     @apply bg-card/40 backdrop-blur-md border border-border/50 rounded-lg;
+  }
+  .grain-overlay {
+    position: relative;
+  }
+  .grain-overlay::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    opacity: 0.03;
+    pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+    z-index: 1;
+  }
+
+  .lime-glow {
+    box-shadow: 0 0 20px hsl(73 100% 50% / 0.3), 0 0 60px hsl(73 100% 50% / 0.1);
+  }
+
+  .lime-glow-sm {
+    box-shadow: 0 0 10px hsl(73 100% 50% / 0.2);
+  }
+
+  .text-gradient-lime {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, hsl(73 100% 50%), hsl(73 100% 70%));
+  }
 }
